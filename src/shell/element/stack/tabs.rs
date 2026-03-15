@@ -121,8 +121,8 @@ impl Offset {
     }
 }
 
-const SCROLL_ANIMATION_DURATION: Duration = Duration::from_millis(200);
-const TAB_ANIMATION_DURATION: Duration = Duration::from_millis(150);
+const SCROLL_ANIMATION_DURATION: Duration = Duration::ZERO;
+const TAB_ANIMATION_DURATION: Duration = Duration::ZERO;
 
 impl<Message> Tabs<'_, Message>
 where

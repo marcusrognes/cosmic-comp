@@ -37,7 +37,7 @@ impl TilingBlocker {
     }
 
     pub fn is_ready(&self) -> bool {
-        Instant::now().duration_since(self.start) >= Duration::from_millis(300)
+        Instant::now().duration_since(self.start) >= Duration::from_millis(1)
             || self
                 .necessary_acks
                 .iter()
@@ -45,13 +45,12 @@ impl TilingBlocker {
     }
 
     pub fn is_processed(&self) -> bool {
-        Instant::now().duration_since(self.start) >= Duration::from_millis(500)
+        Instant::now().duration_since(self.start) >= Duration::from_millis(1)
             || self
                 .necessary_acks
                 .iter()
                 .all(|(surf, serial)| !surf.alive() || surf.serial_past(serial))
     }
-
     pub fn clients(&self) -> HashMap<ClientId, Client> {
         self.necessary_acks
             .iter()
